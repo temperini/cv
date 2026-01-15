@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evandro Temperini - Currículo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1A237E;
+            --primary-light: #303F9F;
+            --primary-bright: #448AFF;
+            --secondary: #1565C0;
+            --accent: #0D47A1;
+            --light: #FFFFFF;
+            --gray: #F5F7FA;
+            --dark: #263238;
+            --text: #37474F;
+            --border: #E0E0E0;
+            --success: #00C853;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text);
+            background: #f8f9fa;
+            line-height: 1.6;
+            padding: var(--spacing-xl) var(--spacing-lg);
+        }
+        
+        .resume-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--light);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        /* Header Refinado */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: var(--spacing-lg);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-bright) 0%, #64B5F6 100%);
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.5px;
+            color: white;
+        }
+        
+        .header-title {
+            font-size: 18px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 1.5rem;
+            line-height: 1.4;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            font-size: 14px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: white;
+            transition: opacity 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            opacity: 0.8;
+        }
+        
+        .contact-item i {
+            opacity: 0.9;
+        }
+        
+        .whatsapp-link {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Layout de Duas Colunas */
+        .main-content {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            min-height: 100%;
+        }
+        
+        .left-column {
+            background: var(--gray);
+            padding: var(--spacing-xl);
+            border-right: 1px solid var(--border);
+        }
+        
+        .right-column {
+            padding: var(--spacing-xl);
+        }
+        
+        /* Seções */
+        .section {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: var(--spacing-md);
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--accent);
+        }
+        
+        /* Resumo Executivo */
+        .executive-summary {
+            background: var(--light);
+            padding: var(--spacing-md);
+            border-radius: 6px;
+            border-left: 4px solid var(--secondary);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            font-size: 14px;
+        }
+        
+        /* Destaques Aprimorados - 2 Colunas Compactas */
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .highlight-card {
+            background: var(--light);
+            padding: var(--spacing-sm);
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        .big-number {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+            line-height: 1;
+        }
+        
+        .big-number-label {
+            font-size: 11px;
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .highlight-description {
+            font-size: 12px;
+            color: var(--text);
+            line-height: 1.4;
+        }
+        
+        .cta-container {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-top: var(--spacing-sm);
+            padding: var(--spacing-sm);
+            background: var(--light);
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+        
+        .cta-link {
+            display: inline-block;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .cta-link:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+        
+        /* Experiência Profissional */
+        .experience-item {
+            margin-bottom: var(--spacing-lg);
+            padding: var(--spacing-md);
+            background: var(--light);
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+        
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+        
+        .experience-title {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 16px;
+        }
+        
+        .experience-company {
+            font-style: italic;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+        }
+        
+        .experience-date {
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 14px;
+            background: var(--gray);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+        }
+        
+        .experience-description {
+            font-size: 14px;
+            color: var(--text);
+        }
+        
+        .experience-description ul {
+            list-style: none;
+            padding-left: 1.25rem;
+        }
+        
+        .experience-description li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.25rem;
+        }
+        
+        .experience-description li:before {
+            content: '▸';
+            color: var(--secondary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .result-item {
+            background: rgba(68, 138, 255, 0.1);
+            padding: 0.5rem;
+            border-radius: 4px;
+            border-left: 3px solid var(--primary-bright);
+            margin-top: 0.5rem;
+        }
+        
+        /* Habilidades Técnicas */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .skill-category {
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .skill-category h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+        
+        .skill-tag {
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 13px;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        
+        /* Ferramentas de IA Agrupadas */
+        .ai-tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Projetos Completos */
+        .projects-grid {
+            display: grid;
+            gap: var(--spacing-md);
+        }
+        
+        .project-category {
+            background: var(--light);
+            padding: var(--spacing-md);
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+        
+        .project-category h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: var(--spacing-sm);
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .project-item {
+            margin-bottom: 0.75rem;
+            padding-left: 1rem;
+            position: relative;
+            font-size: 14px;
+        }
+        
+        .project-item:before {
+            content: '•';
+            color: var(--secondary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Formação e Certificações - 2 Colunas */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-sm);
+        }
+        
+        .education-item {
+            background: var(--light);
+            padding: var(--spacing-sm);
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            font-size: 14px;
+        }
+        
+        .education-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .education-details {
+            color: var(--text);
+            font-size: 13px;
+            opacity: 0.8;
+        }
+        
+        /* Reconhecimentos - 2 Colunas com layout especial para 5 itens */
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-sm);
+        }
+        
+        /* Se houver 5 itens, o último ocupa 2 colunas e é centralizado */
+        .awards-grid .award-item:last-child:nth-child(5) {
+            grid-column: span 2;
+            justify-self: center;
+            max-width: 80%;
+        }
+        
+        .award-item {
+            background: var(--light);
+            padding: var(--spacing-sm);
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            font-size: 14px;
+        }
+        
+        .award-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .award-details {
+            color: var(--text);
+            font-size: 13px;
+            opacity: 0.8;
+        }
+        
+        .award-link {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .award-link:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+        
+        /* Tecnologia especial para manter links clicáveis no PDF */
+        .print-link {
+            display: none;
+        }
+        
+        /* Footer de Contato */
+        .contact-footer {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: var(--spacing-lg);
+            text-align: center;
+            border-top: 4px solid var(--primary-bright);
+        }
+        
+        .contact-footer h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            color: white;
+        }
+        
+        .contact-footer p {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: var(--spacing-md);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .contact-footer-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .contact-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            font-weight: 500;
+        }
+        
+        .contact-button:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .contact-button i {
+            font-size: 1.2rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding: var(--spacing-md);
+            background: var(--gray);
+            color: var(--text);
+            font-size: 13px;
+            opacity: 0.8;
+            border-top: 1px solid var(--border);
+        }
+        
+        /* Botão de PDF */
+        .pdf-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s ease;
+            border: none;
+        }
+        
+        .pdf-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        }
+        
+        /* =========================================== */
+        /* ESTILOS DE IMPRESSÃO (PDF) - LINKS CLICÁVEIS */
+        /* =========================================== */
+        @media print {
+            /* 1. Configurações gerais de impressão */
+            body {
+                background: white !important;
+                color: #333 !important;
+                font-size: 11pt !important;
+                line-height: 1.4 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+            
+            /* 2. Container principal */
+            .resume-container {
+                max-width: 100% !important;
+                width: 100% !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                margin: 0 !important;
+            }
+            
+            /* 3. Header otimizado para impressão */
+            .header {
+                background: white !important;
+                color: var(--primary) !important;
+                padding: 1.5rem !important;
+                border-bottom: 3px solid var(--primary) !important;
+            }
+            
+            .header::after {
+                background: var(--primary) !important;
+                height: 2px !important;
+            }
+            
+            .header h1 {
+                color: var(--primary) !important;
+                font-size: 26pt !important;
+                margin-bottom: 0.5rem !important;
+            }
+            
+            .header-title {
+                color: #333 !important;
+                font-size: 13pt !important;
+                margin-bottom: 1rem !important;
+                opacity: 1 !important;
+            }
+            
+            .contact-info {
+                justify-content: flex-start !important;
+                margin-top: 1rem !important;
+            }
+            
+            .contact-item {
+                color: #333 !important;
+                font-size: 10pt !important;
+                margin-right: 1.5rem !important;
+                margin-bottom: 0.5rem !important;
+                text-decoration: none !important;
+            }
+            
+            .contact-item i {
+                color: var(--primary) !important;
+                opacity: 1 !important;
+            }
+            
+            .whatsapp-link {
+                background: white !important;
+                border: 1px solid #ddd !important;
+                color: #333 !important;
+                padding: 0.25rem 0.75rem !important;
+            }
+            
+            /* 4. Layout principal */
+            .main-content {
+                display: block !important;
+                grid-template-columns: 1fr !important;
+            }
+            
+            .left-column {
+                background: white !important;
+                border-right: none !important;
+                border-bottom: 1px solid #ddd !important;
+                padding: 1.5rem !important;
+            }
+            
+            .right-column {
+                padding: 1.5rem !important;
+            }
+            
+            /* 5. Seções e títulos */
+            .section {
+                margin-bottom: 1.5rem !important;
+                page-break-inside: avoid !important;
+            }
+            
+            .section-title {
+                color: var(--primary) !important;
+                font-size: 14pt !important;
+                border-bottom: 2px solid var(--primary) !important;
+            }
+            
+            .section-title:after {
+                background: var(--primary) !important;
+            }
+            
+            /* 6. Resumo executivo */
+            .executive-summary {
+                background: white !important;
+                border-left: 3px solid var(--primary) !important;
+                box-shadow: none !important;
+                padding: 1rem !important;
+                font-size: 10.5pt !important;
+            }
+            
+            /* 7. Destaques */
+            .highlights-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 0.75rem !important;
+            }
+            
+            .highlight-card {
+                background: white !important;
+                border: 1px solid #ddd !important;
+                box-shadow: none !important;
+                padding: 0.75rem !important;
+            }
+            
+            .big-number {
+                color: var(--primary) !important;
+                font-size: 18pt !important;
+            }
+            
+            .big-number-label {
+                color: #666 !important;
+                font-size: 9pt !important;
+            }
+            
+            .highlight-description {
+                color: #666 !important;
+                font-size: 9.5pt !important;
+            }
+            
+            .cta-container {
+                display: none !important;
+            }
+            
+            /* 8. Experiência profissional */
+            .experience-item {
+                background: white !important;
+                border: 1px solid #ddd !important;
+                box-shadow: none !important;
+                padding: 1rem !important;
+                page-break-inside: avoid !important;
+            }
+            
+            .experience-title {
+                color: var(--primary) !important;
+            }
+            
+            .experience-date {
+                background: #f5f5f5 !important;
+                color: var(--primary) !important;
+                border: 1px solid #ddd !important;
+            }
+            
+            .result-item {
+                background: #f8f9fa !important;
+                border-left: 2px solid var(--primary) !important;
+            }
+            
+            /* 9. Projetos */
+            .project-category {
+                background: white !important;
+                border: 1px solid #ddd !important;
+                padding: 1rem !important;
+            }
+            
+            .project-category h4 {
+                color: var(--primary) !important;
+            }
+            
+            /* 10. Reconhecimentos */
+            .awards-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+            
+            .award-item {
+                background: white !important;
+                border: 1px solid #ddd !important;
+                padding: 0.75rem !important;
+            }
+            
+            .award-title {
+                color: var(--primary) !important;
+            }
+            
+            /* 11. Formação */
+            .education-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+            
+            .education-item {
+                background: white !important;
+                border: 1px solid #ddd !important;
+                padding: 0.75rem !important;
+            }
+            
+            .education-title {
+                color: var(--primary) !important;
+            }
+            
+            /* 12. Habilidades */
+            .skill-tag {
+                background: white !important;
+                border: 1px solid #ddd !important;
+                color: #333 !important;
+            }
+            
+            /* 13. Footer de contato - transformado para texto com links clicáveis */
+            .contact-footer {
+                background: white !important;
+                color: #333 !important;
+                padding: 1.5rem !important;
+                border-top: 2px solid var(--primary) !important;
+                text-align: left !important;
+            }
+            
+            .contact-footer h3 {
+                color: var(--primary) !important;
+                font-size: 14pt !important;
+                text-align: left !important;
+            }
+            
+            .contact-footer p {
+                color: #666 !important;
+                font-size: 10.5pt !important;
+                text-align: left !important;
+                max-width: 100% !important;
+            }
+            
+            /* Botões transformados em links de texto CLICÁVEIS */
+            .contact-footer-buttons {
+                display: block !important;
+                text-align: left !important;
+                margin-bottom: 1rem !important;
+            }
+            
+            .contact-button {
+                background: none !important;
+                border: none !important;
+                color: #0000EE !important;
+                text-decoration: underline !important;
+                padding: 0 !important;
+                margin: 0 1rem 0.5rem 0 !important;
+                display: inline-block !important;
+                font-size: 10pt !important;
+                font-weight: normal !important;
+                border-radius: 0 !important;
+                transform: none !important;
+                box-shadow: none !important;
+                text-decoration-skip-ink: none !important;
+                -webkit-text-decoration-skip: none !important;
+            }
+            
+            .contact-button i {
+                display: none !important;
+            }
+            
+            /* Remover a linha de contato que foi adicionada via CSS */
+            .contact-footer::after {
+                content: none !important;
+            }
+            
+            /* 14. Footer bottom */
+            .footer-bottom {
+                background: white !important;
+                color: #666 !important;
+                font-size: 9pt !important;
+                padding: 1rem !important;
+            }
+            
+            /* 15. Elementos a ocultar */
+            .pdf-button {
+                display: none !important;
+            }
+            
+            /* 16. LINKS - TÉCNICA AVANÇADA PARA MANTÊ-LOS CLICÁVEIS NO PDF */
+            a {
+                color: #0000EE !important;
+                text-decoration: underline !important;
+                word-wrap: break-word !important;
+                overflow-wrap: break-word !important;
+                text-decoration-skip-ink: none !important;
+                -webkit-text-decoration-skip: none !important;
+                /* Força o link a manter sua funcionalidade no PDF */
+                text-decoration-color: #0000EE !important;
+                -webkit-text-decoration-color: #0000EE !important;
+            }
+            
+            /* Especial para links de e-mail e telefone */
+            a[href^="mailto:"] {
+                color: #0000EE !important;
+            }
+            
+            a[href^="tel:"] {
+                color: #0000EE !important;
+            }
+            
+            a[href^="https:"] {
+                color: #0000EE !important;
+            }
+            
+            /* Links no header */
+            .header a {
+                color: #0000EE !important;
+                text-decoration: underline !important;
+            }
+            
+            /* Links nos prêmios */
+            .award-link {
+                color: #0000EE !important;
+                text-decoration: underline !important;
+            }
+            
+            /* 17. Melhorias de quebra de página */
+            h2, h3, h4 {
+                page-break-after: avoid !important;
+            }
+            
+            ul, ol, dl {
+                page-break-inside: avoid !important;
+            }
+            
+            /* 18. Impressão colorida (se disponível) - IMPORTANTE PARA LINKS */
+            @media print and (color) {
+                a {
+                    color: #0000EE !important;
+                }
+                
+                .section-title {
+                    color: var(--primary) !important;
+                }
+                
+                .big-number {
+                    color: var(--primary) !important;
+                }
+            }
+            
+            /* 19. Forçar cores em navegadores modernos */
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+            color-adjust: exact !important;
+        }
+        
+        /* Responsividade para telas */
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .left-column {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            
+            body {
+                padding: var(--spacing-md);
+            }
+            
+            .highlights-grid,
+            .awards-grid,
+            .education-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            /* Em mobile, o último item não precisa de tratamento especial */
+            .awards-grid .award-item:last-child:nth-child(5) {
+                grid-column: 1;
+                justify-self: stretch;
+                max-width: 100%;
+            }
+            
+            .contact-footer-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .contact-button {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: var(--spacing-md);
+            }
+            
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .header-title {
+                font-size: 16px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.75rem;
+            }
+            
+            .left-column, .right-column {
+                padding: var(--spacing-lg);
+            }
+            
+            .whatsapp-link {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .big-number {
+                font-size: 20px;
+            }
+            
+            .contact-footer h3 {
+                font-size: 20px;
+            }
+            
+            .contact-footer p {
+                font-size: 14px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="resume-container">
+        <!-- Header Refinado -->
+        <header class="header">
+            <h1>EVANDRO TEMPERINI</h1>
+            <div class="header-title">
+                Estrategista Sênior em Inovação Sustentável, IA & Transformação Digital | C-Level Advisor | Mentor Executivo
+            </div>
+            <div class="contact-info">
+                <a href="https://temperini.com.br" target="_blank" class="contact-item" data-print-url="https://temperini.com.br">
+                    <i class="fas fa-globe"></i>
+                    <span>temperini.com.br</span>
+                </a>
+                <a href="https://linkedin.com/in/temperini" target="_blank" class="contact-item" data-print-url="https://linkedin.com/in/temperini">
+                    <i class="fab fa-linkedin"></i>
+                    <span>linkedin.com/in/temperini</span>
+                </a>
+                <a href="https://wa.me/5585991577137?text=Olá%20Evandro,%20vim%20através%20do%20seu%20currículo%20e%20gostaria%20de%20conversar%20sobre%20uma%20oportunidade." target="_blank" class="contact-item whatsapp-link" data-print-url="https://wa.me/5585991577137">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>+55 (85) 99157-7137</span>
+                </a>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <!-- Coluna Esquerda -->
+            <div class="left-column">
+                <!-- Resumo Executivo -->
+                <div class="section">
+                    <h3 class="section-title">RESUMO EXECUTIVO</h3>
+                    <div class="executive-summary">
+                        <p>Estrategista sênior com <strong>27 anos de experiência</strong> dedicados a conectar propósito, estratégia e tecnologia para construir "o melhor futuro agora". Especialista em traduzir inovação e inteligência artificial em <strong>resultados financeiros concretos e crescimento sustentável</strong>. Minha trajetória é definida pela capacidade de liderar transformações de grande escala em corporações e de criar negócios próprios, sempre com foco em <strong>ROI mensurável e desenvolvimento humano</strong>.</p>
+                        <p style="margin-top: 1rem;">Ao longo da carreira, liderei <strong>mais de 80 squads multidisciplinares</strong> e conduzi pessoalmente <strong>mais de 300 projetos de inovação para empresas de todos os portes – de pequenas startups a grandes corporações</strong>, aprimorando em tempo real um método próprio (Impulse Engine), validado e alinhado com as melhores práticas internacionais (ISO 56002).</p>
+                    </div>
+                </div>
+                
+                <!-- Destaques Compactos - 2 Colunas -->
+                <div class="section">
+                    <h3 class="section-title">DESTAQUES ESTRATÉGICOS</h3>
+                    <div class="highlights-grid">
+                        <div class="highlight-card">
+                            <div class="big-number">27+</div>
+                            <div class="big-number-label">Anos de Experiência</div>
+                            <div class="highlight-description">Trajetória em inovação corporativa, IA e transformação digital</div>
+                        </div>
+                        
+                        <div class="highlight-card">
+                            <div class="big-number">300+</div>
+                            <div class="big-number-label">Projetos Conduzidos</div>
+                            <div class="highlight-description">Para BRF, Magalu, B2W/Submarino, Kimberly-Clark, Microsoft</div>
+                        </div>
+                        
+                        <div class="highlight-card">
+                            <div class="big-number">R$ 40M+</div>
+                            <div class="big-number-label">ROI Gerado</div>
+                            <div class="highlight-description">Como Diretor de Inovação na Hapvida em 4 anos</div>
+                        </div>
+                        
+                        <div class="highlight-card">
+                            <div class="big-number">400%+</div>
+                            <div class="big-number-label">ROI Médio</div>
+                            <div class="highlight-description">Com metodologia própria validada (Impulse Engine)</div>
+                        </div>
+                        
+                        <div class="highlight-card">
+                            <div class="big-number">3.000+</div>
+                            <div class="big-number-label">Líderes Acelerados</div>
+                            <div class="highlight-description">Com NPS > 96 através da Tech Lemonade</div>
+                        </div>
+                        
+                        <div class="highlight-card">
+                            <div class="big-number">80+</div>
+                            <div class="big-number-label">Squads Liderados</div>
+                            <div class="highlight-description">Times multidisciplinares em projetos complexos</div>
+                        </div>
+                        
+                        <!-- CTA Sutil -->
+                        <div class="cta-container">
+                            <a href="#projetos" class="cta-link">
+                                Ver casos específicos e portfólio completo <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Coluna Direita -->
+            <div class="right-column">
+                <!-- Experiência Profissional Reordenada -->
+                <div class="section">
+                    <h3 class="section-title">EXPERIÊNCIA PROFISSIONAL</h3>
+                    
+                    <!-- Tech Lemonade (Fev 2024) - Mais recente -->
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <div>
+                                <div class="experience-title">CEO & Fundador</div>
+                                <div class="experience-company">Tech Lemonade - O Puro Suco do Futuro</div>
+                            </div>
+                            <span class="experience-date">Fevereiro 2024</span>
+                        </div>
+                        <div class="experience-description">
+                            <p>Programa de aceleração e capacitação estratégica de líderes e organizações para o futuro. IA, Automação, Inovação, Empreendedorismo e Sustentabilidade.</p>
+                            <ul>
+                                <li><strong>Programa de aceleração de líderes</strong> com metodologia exclusiva</li>
+                                <li><strong>Jornada "IA Like a Boss!"</strong>: Capacitação prática em Inteligência Artificial aplicada a negócios</li>
+                                <li><strong>Mentorias 1:1 e Workshops para Executivos</strong>: Desenvolvimento de liderança e estratégia personalizada</li>
+                                <li><strong>Estruturação de Centros de Excelência em Inovação e IA</strong>: Consultoria para implantação de núcleos estratégicos corporativos</li>
+                                <li><strong>Implementação de sistemas autônomos com IA</strong>: Projetos de automação inteligente e transformação de processos</li>
+                                <li class="result-item">
+                                    <strong>Resultado:</strong> <strong>+3.000 líderes</strong> preparados para o futuro com <strong>NPS > 96</strong> (satisfação dos participantes)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- MonyU (Jan 2023) -->
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <div>
+                                <div class="experience-title">CCO/CPO & Co-fundador</div>
+                                <div class="experience-company">MonyU - Captação Inteligente de Recursos para PD&I e Impacto</div>
+                            </div>
+                            <span class="experience-date">Janeiro 2023</span>
+                        </div>
+                        <div class="experience-description">
+                            <p>1ª plataforma full-service de curadoria e captação de fomento para PD&I e negócios de impacto.</p>
+                            <ul>
+                                <li>Liderança do modelo de negócio baseado em matching, funding e mentoria, apoiado por IA</li>
+                                <li>Condução da plataforma que já captou <strong>dezenas de milhões de reais</strong> para pesquisadores e empreendedores</li>
+                                <li>Desenvolvimento da primeira plataforma smart e full-service especializada em curadoria, matching e captação de fundos públicos para negócios inovadores</li>
+                                <li class="result-item">
+                                    <strong>Resultado:</strong> Geração de <strong>+530% de ROI médio</strong> para clientes (pesquisadores e empreendedores)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Impulse (Maio 2022) -->
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <div>
+                                <div class="experience-title">CEO & Fundador</div>
+                                <div class="experience-company">Impulse - Inovação Estratégica</div>
+                            </div>
+                            <span class="experience-date">Maio 2022</span>
+                        </div>
+                        <div class="experience-description">
+                            <p>Consultoria e advisory especializada em inovação sustentável e intraempreendedorismo.</p>
+                            <ul>
+                                <li>Desenvolvimento e aplicação do <strong>método exclusivo "Impulse Engine"</strong>, alinhado à ISO 56002</li>
+                                <li><strong>Conselho para Inovação e IA para Empresas Familiares</strong>: Advisory estratégico focado em governança, integração de gerações e a incorporação de inovação e inteligência artificial no legado e futuro do negócio familiar</li>
+                                <li class="result-item">
+                                    <strong>Resultado:</strong> Geração de <strong>+400% de ROI médio</strong> para o portfólio de clientes
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Hapvida (Mar 2018 - Abr 2022) -->
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <div>
+                                <div class="experience-title">Diretor Executivo de Inovação & Transformação Digital</div>
+                                <div class="experience-company">Hapvida NotreDame Intermédica</div>
+                            </div>
+                            <span class="experience-date">Março 2018 - Abril 2022 (4 anos)</span>
+                        </div>
+                        <div class="experience-description">
+                            <p>Liderança estratégica por 4 anos na maior operadora de saúde verticalizada da América Latina (15,8M clientes, 73k colaboradores, 86 hospitais, 365 clínicas).</p>
+                            <ul>
+                                <li>Estruturação e implantação do sistema de gestão e plataforma para inovação</li>
+                                <li>Liderança da transformação digital: processos e roadmap de produtos digitais</li>
+                                <li>Gestão de intra/empreendedorismo: capacitação, disseminação da cultura de inovação e implementação de inovação fechada</li>
+                                <li>Inovação aberta: construção de rede de parceiros em ecossistemas e implementação de open innovation</li>
+                                <li>Gestão de squads para produtos digitais e entrega contínua de valor</li>
+                                <li>Oportunidades de financiamento para inovação e Corporate Venture Building</li>
+                                <li class="result-item">
+                                    <strong>Resultado financeiro:</strong> Geração de <strong>+R$ 40 milhões em ROI</strong> durante o período
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Projetos Destacados Completos -->
+                <div class="section" id="projetos">
+                    <h3 class="section-title">PORTFÓLIO DE PROJETOS DESTACADOS</h3>
+                    
+                    <div class="projects-grid">
+                        <div class="project-category">
+                            <h4>🏥 Saúde & Bem-Estar (Hapvida)</h4>
+                            <div class="project-item"><strong>Haplicativo (Super App Beta)</strong>: Redesign completo do aplicativo do beneficiário para criar um ecossistema integrado de serviços</div>
+                            <div class="project-item"><strong>Plataforma de Teleconsulta</strong>: Solução de atendimento médico remoto para urgência e eletivos, integrada aos canais digitais</div>
+                            <div class="project-item"><strong>Quem Indica</strong>: Programa de indicação com bonificação, estruturado para promoção de vendas e fidelização</div>
+                            <div class="project-item"><strong>Avaliação Digital 5 Estrelas</strong>: Sistema de feedback pós-atendimento para medição de satisfação em tempo real</div>
+                            <div class="project-item"><strong>Chatbots de Triagem</strong>: Desenvolvimento de assistentes virtuais com IA para triagem de urgências pediátricas, adultas e casos de COVID-19</div>
+                        </div>
+                        
+                        <div class="project-category">
+                            <h4>🛒 Varejo & E-commerce</h4>
+                            <div class="project-item"><strong>BRF - 1º E-commerce de Kits Natalinos</strong>: Estruturação e lançamento do canal digital, responsável por capturar <strong>mais de 80% da receita de fim de ano</strong></div>
+                            <div class="project-item"><strong>Magalu - Lançamento do App de Vendas</strong>: Liderança do projeto do aplicativo de vendas da plataforma, responsável por <strong>mais de 95% das vendas integradas</strong></div>
+                            <div class="project-item"><strong>B2W/Submarino - Campanha de Recorde Histórico</strong>: Estratégia e execução de campanha por e-mail que gerou <strong>+R$ 1,5 milhão em vendas em 24 horas</strong></div>
+                            <div class="project-item"><strong>Kimberly-Clark - Portfólio de +15 Plataformas Digitais</strong>: Liderança da estratégia digital que resultou no desenvolvimento e lançamento de mais de <strong>15 plataformas e soluções digitais em 5 anos</strong></div>
+                        </div>
+                        
+                        <div class="project-category">
+                            <h4>🏦 Serviços Financeiros & Seguros</h4>
+                            <div class="project-item"><strong>Bradesco Seguros - Rede "Você em Boa Companhia"</strong>: Concepção e implementação de rede social corporativa com módulos de galeria e quiz, alcançando <strong>mais de 85% de adesão</strong> da base de usuários <strong style="color: var(--primary);">(Projeto Premiado - Bronze Columnists Award 2014)</strong></div>
+                            <div class="project-item"><strong>Qualicorp - Website de Gerenciamento de Contas</strong>: Desenvolvimento do site institucional com módulos integrados, incluindo uma calculadora cardiovascular para engajamento</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Reconhecimentos Completos em 2 Colunas -->
+                <div class="section">
+                    <h3 class="section-title">RECONHECIMENTOS & PRÊMIOS</h3>
+                    
+                    <div class="awards-grid">
+                        <div class="award-item">
+                            <div class="award-title">4x TOP 5 Mentor Nacional</div>
+                            <div class="award-details">Ceará Awards (2022, 2023, 2024, 2025)</div>
+                        </div>
+                        
+                        <div class="award-item">
+                            <div class="award-title">1º Lugar – Empresa mais inovadora</div>
+                            <div class="award-details">Whow! Innovation Awards 2020 (Seguros e Saúde)</div>
+                        </div>
+                        
+                        <div class="award-item">
+                            <div class="award-title">Bronze (3º Lugar): Columnists Award 2014</div>
+                            <div class="award-details">ABRACOMP (Categoria Website para Endomarketing) - Projeto Bradesco Seguros "Você em Boa Companhia"</div>
+                        </div>
+                        
+                        <div class="award-item">
+                            <div class="award-title">Embaixador Conecta Startup Brasil</div>
+                            <div class="award-details">Estado do Ceará (2024)</div>
+                        </div>
+                        
+                        <div class="award-item">
+                            <div class="award-title">Co-autor livro "Faça Acontecer"</div>
+                            <div class="award-details">
+                                <a href="https://www.amazon.com.br/Fa%C3%A7a-Acontecer-Desenvolvendo-h%C3%A1bitos-vencedores/dp/6598292980" target="_blank" class="award-link" data-print-url="https://www.amazon.com.br/Faça-Acontecer-Desenvolvendo-hábitos-vencedores/dp/6598292980">
+                                    Editora Lisboa (disponível na Amazon)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ATUAÇÃO NO ECOSSISTEMA DE EMPREENDEDORISMO -->
+                <div class="section">
+                    <h3 class="section-title">ATUAÇÃO NO ECOSSISTEMA DE EMPREENDEDORISMO</h3>
+                    
+                    <div class="experience-item">
+                        <div class="experience-description">
+                            <ul>
+                                <li><strong>Palestrante e Facilitador</strong> em mais de 50 eventos para <strong>SEBRAE (nacional), SENAC-SP, FIEC, IFCE, Unifor, FWK, AMCHAM, EBDI Business Innovation, HIHUB.TECH, TrendsCE</strong>, entre outras instituições</li>
+                                <li><strong>Temas Principais:</strong> "IA Like a Boss!", "Construindo o Melhor Futuro Agora", "Inovação Sustentável e ESG", "Captação de Recursos (#TemMoneyNaMesa)", "O que se espera da liderança do futuro"</li>
+                                <li><strong>Mentor, Advisor e Avaliador</strong> em programas como: <strong>Centelha, InovAtiva, Corredores Digitais, StartupCE, NZ3 Aceleradora, uxvolution, Chiefs.Group, Wivenn, Spex, Inovenow, Home Office Favela, Expo Favela</strong></li>
+                                <li><strong>Embaixador do Estado do Ceará</strong> para o Programa Conecta Startup Brasil (2024)</li>
+                                <li><strong>Participação ativa em hackathons nacionais e internacionais, programas de incubação e aceleração, atuando como mentor, jurado e facilitador</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Habilidades Técnicas -->
+                <div class="section">
+                    <h3 class="section-title">HABILIDADES TÉCNICAS</h3>
+                    
+                    <div class="skill-category">
+                        <h4>🤖 Ferramentas de IA & Automação</h4>
+                        <div class="ai-tools-grid">
+                            <span class="skill-tag">ChatGPT</span>
+                            <span class="skill-tag">Claude</span>
+                            <span class="skill-tag">Gemini</span>
+                            <span class="skill-tag">Copilot</span>
+                            <span class="skill-tag">Perplexity</span>
+                            <span class="skill-tag">Midjourney</span>
+                            <span class="skill-tag">Heygen</span>
+                            <span class="skill-tag">Lovable</span>
+                            <span class="skill-tag">Minimax</span>
+                            <span class="skill-tag">Skywork</span>
+                            <span class="skill-tag">Manus</span>
+                            <span class="skill-tag">Lovart</span>
+                            <span class="skill-tag">Gamma</span>
+                            <span class="skill-tag">Comet</span>
+                            <span class="skill-tag">NotebookLM</span>
+                            <span class="skill-tag">N8N</span>
+                            <span class="skill-tag">Maker</span>
+                            <span class="skill-tag">Zapier</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h4>🎯 Estratégia & Liderança</h4>
+                        <div class="skills-container">
+                            <span class="skill-tag">Gestão da Inovação (ISO 56002)</span>
+                            <span class="skill-tag">Transformação Digital</span>
+                            <span class="skill-tag">Estratégia Corporativa</span>
+                            <span class="skill-tag">Inovação Corporativa Sustentável</span>
+                            <span class="skill-tag">Liderança de Squads</span>
+                            <span class="skill-tag">Customer Success</span>
+                            <span class="skill-tag">Conselho em Empresas Familiares</span>
+                            <span class="skill-tag">Impulse Innovation Engine</span>
+                            <span class="skill-tag">Agile Frameworks</span>
+                            <span class="skill-tag">Mentoria Executiva</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h4>🛠️ Ferramentas de Produtividade & Design</h4>
+                        <div class="skills-container">
+                            <span class="skill-tag">Analytics</span>
+                            <span class="skill-tag">Google Workspace</span>
+                            <span class="skill-tag">Office 365</span>
+                            <span class="skill-tag">Adobe Creative Suite</span>
+                            <span class="skill-tag">Axure RP</span>
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">Canva</span>
+                            <span class="skill-tag">Miro</span>
+                            <span class="skill-tag">Mural</span>
+                            <span class="skill-tag">Mailchimp</span>
+                            <span class="skill-tag">Hubspot</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formação e Certificações - 2 Colunas ATUALIZADA (ISO 56002 primeiro) -->
+                <div class="section">
+                    <h3 class="section-title">FORMAÇÃO & CERTIFICAÇÕES</h3>
+                    
+                    <div class="education-grid">
+                        <!-- 2022 - ISO 56002 primeiro -->
+                        <div class="education-item">
+                            <div class="education-title">ISO 56002:2019 - Sistema de Gestão da Inovação</div>
+                            <div class="education-details">QMS Certification - Brasil - 2022</div>
+                        </div>
+                        
+                        <div class="education-item">
+                            <div class="education-title">Project Thinking Essentials</div>
+                            <div class="education-details">FWK/Project Thinking - 2022</div>
+                        </div>
+                        
+                        <div class="education-item">
+                            <div class="education-title">Liderança na Era Digital</div>
+                            <div class="education-details">Be Nice - 2022</div>
+                        </div>
+                        
+                        <!-- 2020 -->
+                        <div class="education-item">
+                            <div class="education-title">Liderança na Inovação</div>
+                            <div class="education-details">MIT Professional Education - 2020</div>
+                        </div>
+                        
+                        <!-- 2016 -->
+                        <div class="education-item">
+                            <div class="education-title">Gestão e Liderança Ativa</div>
+                            <div class="education-details">Rapport Consulting - 2016</div>
+                        </div>
+                        
+                        <!-- 2012 -->
+                        <div class="education-item">
+                            <div class="education-title">Gestão Ágil de Projetos com Scrum</div>
+                            <div class="education-details">Microsoft - 2012</div>
+                        </div>
+                        
+                        <!-- 2009 -->
+                        <div class="education-item">
+                            <div class="education-title">Gestão de Projetos com ênfase PMI</div>
+                            <div class="education-details">Impacta Tecnologia - 2009</div>
+                        </div>
+                        
+                        <!-- 1999 -->
+                        <div class="education-item">
+                            <div class="education-title">Processamento de Dados, Tecnologia da Informação</div>
+                            <div class="education-details">Colégio Técnico Industrial de Piracicaba (COTIP) - 1999</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Idiomas -->
+                <div class="section">
+                    <h3 class="section-title">IDIOMAS</h3>
+                    <div class="languages">
+                        <span class="language-tag">Português: Nativo</span>
+                        <span class="language-tag">Inglês: Nível Profissional</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer de Contato -->
+        <footer class="contact-footer">
+            <h3>Vamos conversar sobre o seu próximo passo ao futuro</h3>
+            <p>Entre em contato para discutir projetos, parcerias, oportunidades ou agendar uma mentoria</p>
+            
+            <div class="contact-footer-buttons">
+                <a href="https://wa.me/5585991577137?text=Olá%20Evandro,%20vim%20através%20do%20seu%20currículo%20e%20gostaria%20de%20conversar%20sobre%20uma%20oportunidade." target="_blank" class="contact-button" data-print-url="https://wa.me/5585991577137">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="https://linkedin.com/in/temperini" target="_blank" class="contact-button" data-print-url="https://linkedin.com/in/temperini">
+                    <i class="fab fa-linkedin"></i>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="https://temperini.com.br" target="_blank" class="contact-button" data-print-url="https://temperini.com.br">
+                    <i class="fas fa-globe"></i>
+                    <span>Site</span>
+                </a>
+            </div>
+        </footer>
+        
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <p>Atualizado em Janeiro/2025</p>
+        </div>
+    </div>
+    
+    <button class="pdf-button" onclick="window.print()">
+        <i class="fas fa-print"></i>
+        <span>Salvar como PDF</span>
+    </button>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Suaviza scroll para âncora
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Adiciona atributos para garantir links no PDF
+            document.querySelectorAll('a').forEach(link => {
+                if (link.href) {
+                    link.setAttribute('data-pdf-href', link.href);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
